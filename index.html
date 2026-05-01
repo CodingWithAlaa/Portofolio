@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alaa · Web Developer Portfolio</title>
+<meta name="description" content="Web developer portfolio · Showcasing e-commerce, SaaS, and corporate website projects.">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root { --brand: #6366f1; --brand-2: #8b5cf6; --ink: #0f172a; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Inter', system-ui, sans-serif; background: #fafbff; color: var(--ink); }
+  .grad-text { background: linear-gradient(120deg, var(--brand), var(--brand-2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .grad-bg { background: linear-gradient(120deg, var(--brand), var(--brand-2)); }
+  .glass { background: rgba(255,255,255,.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.6); }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .project-card { transition: transform .35s ease, box-shadow .35s ease; }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px -12px rgba(99,102,241,.25); }
+  .blob {
+    position: absolute; border-radius: 50%; filter: blur(80px); opacity: .35;
+    pointer-events: none; z-index: 0;
+  }
+  .preview-frame {
+    aspect-ratio: 16/10; border-radius: 12px; overflow: hidden;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0); position: relative;
+  }
+  .preview-mock { position: absolute; inset: 0; padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+  .browser-bar { display: flex; gap: 4px; }
+  .browser-bar i { width: 8px; height: 8px; border-radius: 50%; background: #cbd5e1; display: inline-block; }
+</style>
+</head>
+<body class="overflow-x-hidden">
+
+<!-- ============ NAV ============ -->
+<nav class="fixed top-0 inset-x-0 z-50 glass">
+  <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="#top" class="font-extrabold text-lg tracking-tight">
+      <span class="grad-text">Alaa</span><span class="text-slate-400">.dev</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+      <a href="#about"    class="hover:text-indigo-600">About</a>
+      <a href="#projects" class="hover:text-indigo-600">Projects</a>
+      <a href="#skills"   class="hover:text-indigo-600">Skills</a>
+    </div>
+    <a href="#projects" class="grad-bg text-white text-sm font-semibold px-4 py-2 rounded-lg shadow-md hover:shadow-lg transition">My Work</a>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header id="top" class="relative pt-32 pb-24 px-6 overflow-hidden">
+  <div class="blob bg-indigo-400" style="width:400px;height:400px;top:-100px;left:-100px"></div>
+  <div class="blob bg-purple-400" style="width:500px;height:500px;top:200px;right:-150px"></div>
+
+  <div class="max-w-6xl mx-auto relative z-10">
+    <div class="grid md:grid-cols-2 gap-10 items-center">
+      <div class="reveal">
+        <span class="inline-block px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 text-xs font-bold tracking-wide uppercase">Available for new projects</span>
+        <h1 class="mt-5 text-5xl md:text-6xl font-black leading-tight">
+          Hi, I'm <span class="grad-text">Alaa</span><br>
+          I build web<br>experiences<br>that<span class="grad-text"> sell.</span>
+        </h1>
+        <p class="mt-6 text-lg text-slate-600 max-w-md leading-relaxed">
+          I design and develop modern websites, e-commerce stores, and SaaS platforms — focused on clean UX, fast performance, and real business impact.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="#projects" class="grad-bg text-white font-semibold px-5 py-3 rounded-lg shadow-md hover:shadow-xl transition">View my work →</a>
+          <a href="#about"    class="bg-white border border-slate-200 text-slate-700 font-semibold px-5 py-3 rounded-lg shadow-sm hover:border-indigo-400 transition">About me</a>
+        </div>
+        <div class="mt-10 flex items-center gap-6 text-sm text-slate-500">
+          <div><b class="text-slate-900 text-lg">3+</b> Live projects</div>
+          <div class="w-px h-8 bg-slate-200"></div>
+          <div><b class="text-slate-900 text-lg">100%</b> Satisfied clients</div>
+          <div class="w-px h-8 bg-slate-200"></div>
+          <div><b class="text-slate-900 text-lg">24/7</b> Support</div>
+        </div>
+      </div>
+
+      <!-- Right: stylized avatar/card -->
+      <div class="reveal flex justify-center md:justify-end">
+        <div class="relative">
+          <div class="absolute -inset-6 grad-bg rounded-3xl opacity-20 blur-2xl"></div>
+          <div class="relative w-72 h-96 grad-bg rounded-3xl p-1 shadow-2xl">
+            <div class="w-full h-full bg-white rounded-3xl flex flex-col items-center justify-center p-8 text-center">
+              <div class="w-32 h-32 rounded-full grad-bg flex items-center justify-center text-white text-6xl font-extrabold shadow-lg">A</div>
+              <h3 class="mt-5 text-xl font-bold">Alaa</h3>
+              <p class="text-sm text-slate-500">Web Developer & Designer</p>
+              <div class="mt-4 flex gap-2 flex-wrap justify-center">
+                <span class="text-xs px-2 py-1 rounded-full bg-indigo-50 text-indigo-700 font-semibold">React</span>
+                <span class="text-xs px-2 py-1 rounded-full bg-purple-50 text-purple-700 font-semibold">Next.js</span>
+                <span class="text-xs px-2 py-1 rounded-full bg-pink-50 text-pink-700 font-semibold">UI/UX</span>
+              </div>
+              <div class="mt-6 w-full h-px bg-slate-100"></div>
+              <p class="mt-4 text-xs text-slate-400">Based in Egypt · Available worldwide</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ ABOUT ============ -->
+<section id="about" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal">
+      <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">About me</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">A bit about my journey</h2>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8 mt-10">
+      <div class="reveal md:col-span-2 text-slate-600 leading-relaxed text-lg">
+        <p>
+          I'm a web developer who turns business ideas into clean, fast, and conversion-focused websites. Over the last few years I've shipped projects across <b>e-commerce</b>, <b>SaaS dashboards</b>, and <b>corporate sites</b> — including stores selling thousands of products and lightweight digital menus used daily by restaurants.
+        </p>
+        <p class="mt-4">
+          I care about three things: a UX that respects the visitor's time, code that other developers can pick up without pain, and design that makes the brand feel premium without slowing the page down.
+        </p>
+        <p class="mt-4">
+          When I'm not coding, I'm probably reading about AI in healthcare, sketching layouts, or hunting for a better cup of coffee in Beni Suef.
+        </p>
+      </div>
+
+      <div class="reveal space-y-3">
+        <div class="bg-indigo-50 border border-indigo-100 p-4 rounded-xl">
+          <p class="text-xs font-bold text-indigo-700 uppercase tracking-wider">Specialty</p>
+          <p class="font-semibold mt-1">E-commerce & SaaS</p>
+        </div>
+        <div class="bg-purple-50 border border-purple-100 p-4 rounded-xl">
+          <p class="text-xs font-bold text-purple-700 uppercase tracking-wider">Languages</p>
+          <p class="font-semibold mt-1">Arabic · English</p>
+        </div>
+        <div class="bg-pink-50 border border-pink-100 p-4 rounded-xl">
+          <p class="text-xs font-bold text-pink-700 uppercase tracking-wider">Location</p>
+          <p class="font-semibold mt-1">Beni Suef, Egypt 🇪🇬</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section id="projects" class="py-20 px-6">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">Selected work</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">Projects I'm proud of</h2>
+      <p class="mt-3 text-slate-600">A short tour of recent client websites — each one live and serving real customers right now.</p>
+    </div>
+
+    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mt-12">
+
+      <!-- Project 1 — Sugar Store -->
+      <a href="https://sugarstore.shop/" target="_blank" rel="noopener" class="project-card reveal block bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="preview-frame">
+          <div class="preview-mock" style="background:linear-gradient(135deg,#fdf4ff,#fce7f3)">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="bg-white rounded-md p-2 flex items-center justify-between text-[8px] font-bold text-slate-700">
+              <span>SUGAR STORE</span>
+              <span class="flex gap-1"><span>🛒</span><span>👤</span></span>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5 flex-1">
+              <div class="bg-pink-200 rounded"></div>
+              <div class="bg-rose-300 rounded"></div>
+              <div class="bg-purple-200 rounded"></div>
+              <div class="bg-pink-300 rounded"></div>
+              <div class="bg-rose-200 rounded"></div>
+              <div class="bg-purple-300 rounded"></div>
+            </div>
+            <div class="bg-pink-500 rounded-md py-1 text-center text-white text-[8px] font-bold">SHOP NOW</div>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-pink-600 uppercase tracking-wider">E-commerce</span>
+            <span class="text-xs text-slate-400">Live →</span>
+          </div>
+          <h3 class="font-bold text-lg mt-1">Sugar Store</h3>
+          <p class="text-sm text-slate-600 mt-2">An Egyptian e-commerce store specialising in personal-care, hair-care, and beauty products. Bilingual catalogue, free shipping over 1,499 EGP, and a weekly newsletter funnel.</p>
+          <div class="mt-3 flex gap-1.5 flex-wrap">
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">E-commerce</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Bilingual</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Cart & Checkout</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 2 — Menus -->
+      <a href="https://menus.mat3m.com/" target="_blank" rel="noopener" class="project-card reveal block bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="preview-frame">
+          <div class="preview-mock" style="background:linear-gradient(135deg,#fef3c7,#fed7aa)">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="bg-white rounded-md p-2 text-center text-[10px] font-extrabold text-amber-700">MENUS · مطعم</div>
+            <div class="space-y-1 flex-1">
+              <div class="bg-white/80 rounded-md p-1.5 flex items-center justify-between">
+                <span class="text-[8px] font-bold text-slate-700">Cappuccino</span>
+                <span class="text-[8px] font-bold text-amber-700">45 EGP</span>
+              </div>
+              <div class="bg-white/80 rounded-md p-1.5 flex items-center justify-between">
+                <span class="text-[8px] font-bold text-slate-700">Margherita Pizza</span>
+                <span class="text-[8px] font-bold text-amber-700">120 EGP</span>
+              </div>
+              <div class="bg-white/80 rounded-md p-1.5 flex items-center justify-between">
+                <span class="text-[8px] font-bold text-slate-700">Tiramisu</span>
+                <span class="text-[8px] font-bold text-amber-700">65 EGP</span>
+              </div>
+            </div>
+            <div class="bg-amber-600 rounded-md py-1 text-center text-white text-[8px] font-bold">SCAN QR · ORDER</div>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-amber-600 uppercase tracking-wider">SaaS · F&B</span>
+            <span class="text-xs text-slate-400">Live →</span>
+          </div>
+          <h3 class="font-bold text-lg mt-1">Mat3m Menus</h3>
+          <p class="text-sm text-slate-600 mt-2">A digital menu platform for restaurants and cafés. QR-based mobile menus, multi-language support, and a clean ordering UX that works offline-first on slow connections.</p>
+          <div class="mt-3 flex gap-1.5 flex-wrap">
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">SaaS</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">QR Menu</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Mobile-first</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Project 3 — Bayoumy Concrete -->
+      <a href="https://bayoumy-concrete.com/" target="_blank" rel="noopener" class="project-card reveal block bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+        <div class="preview-frame">
+          <div class="preview-mock" style="background:linear-gradient(135deg,#0f172a,#334155)">
+            <div class="browser-bar"><i></i><i></i><i></i></div>
+            <div class="bg-slate-800 rounded-md p-2 flex items-center justify-between text-[8px] font-bold text-white">
+              <span>BAYOUMY</span>
+              <span class="flex gap-2 text-slate-300"><span>HOME</span><span>WORK</span><span>CONTACT</span></span>
+            </div>
+            <div class="flex-1 flex items-center justify-center">
+              <div class="text-center">
+                <div class="text-white text-[10px] font-extrabold leading-tight">PREMIUM<br>CONCRETE<br>FLOORING</div>
+                <div class="mt-2 inline-block bg-amber-400 text-slate-900 text-[7px] font-bold px-2 py-0.5 rounded">GET QUOTE</div>
+              </div>
+            </div>
+            <div class="grid grid-cols-3 gap-1">
+              <div class="bg-slate-600 rounded h-3"></div>
+              <div class="bg-slate-500 rounded h-3"></div>
+              <div class="bg-slate-700 rounded h-3"></div>
+            </div>
+          </div>
+        </div>
+        <div class="p-5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-700 uppercase tracking-wider">Corporate</span>
+            <span class="text-xs text-slate-400">Live →</span>
+          </div>
+          <h3 class="font-bold text-lg mt-1">Bayoumy Concrete</h3>
+          <p class="text-sm text-slate-600 mt-2">A premium corporate website for a concrete-flooring company. Stamped and helicopter-troweled concrete services, project gallery, downloadable catalogue, and direct WhatsApp lead capture.</p>
+          <div class="mt-3 flex gap-1.5 flex-wrap">
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Corporate</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Lead Gen</span>
+            <span class="text-[10px] px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold">Dark Theme</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section id="skills" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal text-center max-w-2xl mx-auto">
+      <span class="text-xs font-bold text-indigo-600 uppercase tracking-widest">My toolkit</span>
+      <h2 class="text-3xl md:text-4xl font-black mt-2">Tools & technologies</h2>
+      <p class="mt-3 text-slate-600">Pragmatic stack — battle-tested, fast to ship, easy to maintain.</p>
+    </div>
+
+    <div class="grid md:grid-cols-4 gap-4 mt-12">
+      <div class="reveal bg-gradient-to-br from-indigo-50 to-white p-6 rounded-2xl border border-indigo-100">
+        <div class="w-12 h-12 rounded-xl grad-bg flex items-center justify-center text-white text-2xl">⚛</div>
+        <h3 class="font-bold mt-4">Frontend</h3>
+        <p class="text-sm text-slate-600 mt-2">React · Next.js · Tailwind · TypeScript · Vue</p>
+      </div>
+      <div class="reveal bg-gradient-to-br from-purple-50 to-white p-6 rounded-2xl border border-purple-100">
+        <div class="w-12 h-12 rounded-xl bg-purple-500 flex items-center justify-center text-white text-2xl">🛠</div>
+        <h3 class="font-bold mt-4">Backend</h3>
+        <p class="text-sm text-slate-600 mt-2">Node.js · Express · Python · REST APIs · Supabase</p>
+      </div>
+      <div class="reveal bg-gradient-to-br from-pink-50 to-white p-6 rounded-2xl border border-pink-100">
+        <div class="w-12 h-12 rounded-xl bg-pink-500 flex items-center justify-center text-white text-2xl">🛒</div>
+        <h3 class="font-bold mt-4">E-commerce</h3>
+        <p class="text-sm text-slate-600 mt-2">Shopify · WooCommerce · Stripe · Custom carts</p>
+      </div>
+      <div class="reveal bg-gradient-to-br from-amber-50 to-white p-6 rounded-2xl border border-amber-100">
+        <div class="w-12 h-12 rounded-xl bg-amber-500 flex items-center justify-center text-white text-2xl">🎨</div>
+        <h3 class="font-bold mt-4">Design</h3>
+        <p class="text-sm text-slate-600 mt-2">Figma · UI/UX · Brand systems · Responsive design</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="py-10 px-6 border-t border-slate-200">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+    <p class="text-sm text-slate-500">© <span id="year"></span> Alaa · Built with care.</p>
+    <div class="flex gap-6 text-sm text-slate-500 font-semibold">
+      <a href="#about"    class="hover:text-indigo-600">About</a>
+      <a href="#projects" class="hover:text-indigo-600">Projects</a>
+      <a href="#skills"   class="hover:text-indigo-600">Skills</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('is-visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
